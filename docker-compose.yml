@@ -1,0 +1,12 @@
+# Se une a la red Docker del túnel Cloudflare "enfoco".
+# Ingress del túnel: navidad.pedidosrf.com -> http://navidad-rf:80
+services:
+  navidad-rf:
+    build: .
+    container_name: navidad-rf
+    restart: unless-stopped
+    networks: [tunnel]
+networks:
+  tunnel:
+    external: true
+    name: ${TUNNEL_NETWORK:-enfoco_default}
