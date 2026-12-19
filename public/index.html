@@ -101,6 +101,17 @@ h1.page{font-size:32px;margin:6px 0 4px}
 .tag{font-size:10px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid var(--card-b);color:var(--mut)}
 .tag.p{color:var(--gold);border-color:rgba(242,200,107,.45);background:rgba(242,200,107,.08)}
 .info .card{margin-bottom:12px}
+.recs{border-color:rgba(242,200,107,.45)}
+.recs .early{color:var(--txt);font-weight:600;font-size:15px;line-height:1.5;margin:2px 0 4px}
+#lock{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:rgba(4,10,14,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .25s ease}
+#lock.hide{display:none!important}
+.lockc{max-width:360px;width:100%;text-align:center;padding:26px 22px;border-color:rgba(242,200,107,.6);background:linear-gradient(160deg,rgba(20,40,44,.96),rgba(12,22,30,.96));box-shadow:0 20px 60px -10px rgba(0,0,0,.7),0 0 0 1px rgba(242,200,107,.2)}
+.lockl{display:block;margin:0 auto 10px;filter:drop-shadow(0 0 14px rgba(242,200,107,.35))}
+.lockc h2{font-size:30px;margin:10px 0 10px;background:linear-gradient(180deg,#fff,#f2c86b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lockc p{color:var(--mut);font-size:15px;line-height:1.5;margin-bottom:6px}
+.lockc p b{color:var(--gold)}
+.lockcd{font-size:26px;color:var(--gold);margin:14px 0 18px;letter-spacing:.04em}
+.lockc .btn{width:100%}
 .buffet{text-align:center;padding:22px 18px;border-color:rgba(242,200,107,.7);background:linear-gradient(160deg,rgba(242,200,107,.2),rgba(210,58,58,.12) 60%,rgba(63,191,140,.08));box-shadow:0 10px 36px -10px rgba(242,200,107,.5);animation:glow 2.6s ease-in-out infinite}
 .buffet .bem{font-size:34px;margin-bottom:6px}
 .buffet h4{font-size:26px;margin-bottom:8px;background:linear-gradient(180deg,#fff,#f2c86b);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -197,27 +208,29 @@ section{animation:fade .35s ease}
   <div class="kicker" data-k="title"></div>
   <h1 class="serif page">Información</h1>
   <div class="sub" style="margin-bottom:16px">Todo lo que necesitás para disfrutar la noche en familia.</div>
+  <div class="card recs"><div class="ih"><div class="ico">⏰</div><div>
+    <h4>Recomendaciones</h4>
+    <p class="early">¡Es importante llegar temprano! Así encontrás un buen lugar para vos y tu familia y no te perdés nada desde el comienzo.</p>
+    <ul class="ck" id="recs"></ul>
+  </div></div></div>
   <div class="card buffet"><div class="bem">🍰☕🥪</div>
     <h4 class="serif">¡Buffet navideño!</h4>
     <p>Al finalizar tendremos un <b>buffet económico</b> con cosas ricas para compartir en familia.</p>
     <p class="bcta">¡No te olvides de pasar por ahí! 🎄</p>
   </div>
+  <div class="card"><div class="ih"><div class="ico">📍</div><div style="flex:1">
+    <h4>Ubicación</h4><p data-k="venue"></p><p data-k="address"></p>
+    <a class="btn gold hide" id="maps" target="_blank" rel="noopener" style="margin-top:12px;display:inline-flex;padding:10px 16px">🧭 Cómo llegar</a>
+  </div></div></div>
   <div class="card"><div class="ih"><div class="ico">⛪</div><div>
     <h4>Nuestras reuniones</h4>
     <p>Te esperamos en nuestras reuniones generales:</p>
     <ul class="ck"><li><b>Domingos</b> · 10:00 hs</li><li><b>Miércoles</b> · 20:00 hs</li></ul>
   </div></div></div>
-  <div class="card"><div class="ih"><div class="ico">📍</div><div style="flex:1">
-    <h4>Ubicación</h4><p data-k="venue"></p><p data-k="address"></p>
-    <a class="btn gold hide" id="maps" target="_blank" rel="noopener" style="margin-top:12px;display:inline-flex;padding:10px 16px">🧭 Cómo llegar</a>
-  </div></div></div>
   <div class="card"><div class="ih"><div class="ico r">🎁</div><div>
     <h4>Recolección solidaria</h4>
     <p>Estaremos recolectando <b>pan dulce</b>, <b>alimentos</b> para repartir y <b>donaciones</b>.</p>
     <p>¡Tu aporte puede llevar alegría a otra familia esta Navidad! ❤️</p>
-  </div></div></div>
-  <div class="card"><div class="ih"><div class="ico">✨</div><div>
-    <h4>Recomendaciones</h4><ul class="ck" id="recs"></ul>
   </div></div></div>
   <div class="card hide" id="contact"><div class="ih"><div class="ico">💬</div><div>
     <h4>Contacto</h4><p id="c-phone"></p><p id="c-email"></p>
@@ -228,6 +241,17 @@ section{animation:fade .35s ease}
 <div class="foot">🎄 Feliz Navidad · Roca Fuerte</div>
 </div>
 
+<div id="lock" class="hide" role="dialog" aria-modal="true" aria-labelledby="lock-t">
+  <div class="lockc card">
+    <img src="/logo.png" alt="" width="64" height="64" class="lockl">
+    <div class="lbl">✦ Cronograma</div>
+    <h2 class="serif" id="lock-t">¡Falta poquito!</h2>
+    <p>El cronograma se habilita cuando comience el evento, a las <b>19:30 hs</b>.</p>
+    <p>Esperá un ratito y disfrutá de la previa 🎄</p>
+    <div class="mono lockcd" id="lock-cd"></div>
+    <button class="btn gold" type="button" id="lock-ok">¡Entendido!</button>
+  </div>
+</div>
 <nav class="tabs">
   <a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
   <a href="#cronograma" data-t="cronograma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Cronograma</a>
@@ -241,7 +265,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 // Hora actual en Argentina (UTC-3)
 const SIM=new URLSearchParams(location.search).has("sim");
 let FW_DONE=false;
-function isStarted(){return SIM||nowAR()>=at(D.event.date,D.event.start)}
+function isStarted(){return SIM||nowAR()>=at(D?D.event.date:"2026-12-20",D?D.event.start:"19:30")}
 function nowAR(){const n=new Date();return new Date(n.getTime()+n.getTimezoneOffset()*60000-3*3600000)}
 function at(date,hm){const [y,m,d]=date.split("-").map(Number);const [h,mi]=hm.split(":").map(Number);return new Date(y,m-1,d,h,mi)}
 
@@ -316,8 +340,20 @@ function detail(){
     '<div class="dnav">'+(D.items[i-1]&&D.items[i-1].story?'<a class="btn" href="#p/'+esc(D.items[i-1].id)+'">‹ Anterior</a>':'<span></span>')+
     (D.items[i+1]&&D.items[i+1].story?'<a class="btn" href="#p/'+esc(D.items[i+1].id)+'">Siguiente ›</a>':'<span></span>')+'</div>';
 }
+let PREV="#inicio";
+function lockShow(){const m=$("#lock");m.classList.remove("hide");lockTick()}
+function lockHide(){$("#lock").classList.add("hide")}
+function lockTick(){const el=$("#lock-cd");if(!el||$("#lock").classList.contains("hide"))return;
+  let ms=at(D?D.event.date:"2026-12-20",D?D.event.start:"19:30")-nowAR();if(ms<0){lockHide();return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,p=v=>String(v).padStart(2,"0");
+  el.textContent=(d?d+"d ":"")+p(h)+":"+p(m)+":"+p(s)}
+setInterval(lockTick,1000);
 function route(){
   let t=(location.hash.slice(1)||"inicio");
+  if((t==="cronograma"||t.indexOf("p/")===0)&&!isStarted()){
+    lockShow();history.replaceState(null,"",location.pathname+location.search+PREV);t=PREV.slice(1)||"inicio";
+  }
+  PREV="#"+t;
   const isD=t.indexOf("p/")===0;
   ["inicio","cronograma","info","detalle"].forEach(v=>$("#v-"+v).classList.toggle("hide",isD?v!=="detalle":v!==t));
   if(isD){detail();t="cronograma"}
@@ -330,6 +366,8 @@ async function load(){
   try{const r=await fetch("/api/data",{cache:"no-store"}); if(r.ok){D=await r.json();render()}}catch(e){}
 }
 addEventListener("hashchange",route);
+$("#lock-ok").addEventListener("click",lockHide);
+$("#lock").addEventListener("click",ev=>{if(ev.target.id==="lock")lockHide()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 route();load();setInterval(load,20000);setInterval(()=>{tick();},1000);setInterval(()=>{D&&render()},30000);
 
