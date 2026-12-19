@@ -29,6 +29,16 @@ body{
   overflow-x:hidden;
 }
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+#fw{position:fixed;inset:0;pointer-events:none;z-index:4;transition:opacity 1.5s}
+.logo{display:block;width:96px;height:96px;margin:0 auto 14px;filter:drop-shadow(0 0 18px rgba(242,200,107,.35))}
+.now{text-align:center}
+.now .row{justify-content:center}
+.now.go{cursor:pointer;border-color:rgba(242,200,107,.85);background:linear-gradient(160deg,rgba(242,200,107,.2),rgba(210,58,58,.12) 60%,rgba(63,191,140,.1));animation:glow 2.6s ease-in-out infinite}
+.now.go h2{font-size:38px;background:linear-gradient(180deg,#fff,#f2c86b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.now.go .meta{font-size:18px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px rgba(242,200,107,.2),0 10px 40px -10px rgba(242,200,107,.4)}50%{box-shadow:0 0 0 1px rgba(242,200,107,.45),0 10px 60px -6px rgba(242,200,107,.7)}}
+section>.kicker,h1.page,section>.sub{text-align:center}
+.hint{justify-content:center}
 .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 18px 10px}
 .serif{font-family:"Playfair Display",Georgia,serif}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -122,11 +132,13 @@ section{animation:fade .35s ease}
 </head>
 <body>
 <canvas id="snow"></canvas>
+<canvas id="fw"></canvas>
 <div class="wrap">
 
 <section id="v-inicio">
   <div class="hero">
     <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="logo" src="/logo.png" alt="Roca Fuerte" width="96" height="96">
     <span class="pill">✦ Celebración especial</span>
     <h1 class="serif" data-k="title"></h1>
     <div class="date">📅 <span data-k="dateLabel"></span></div>
@@ -138,7 +150,7 @@ section{animation:fade .35s ease}
       <span class="lbl" id="now-lbl">✦ Ahora en escenario</span>
     </div>
     <h2 class="serif" id="now-title"></h2>
-    <div class="meta"><span id="now-group"></span> · <span class="mono" id="now-time"></span></div>
+    <div class="meta" id="now-meta"></div>
     <p class="desc" id="now-desc"></p>
     <div class="countdown hide" id="cd"></div>
   </div>
@@ -190,6 +202,9 @@ let D=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Hora actual en Argentina (UTC-3)
+const SIM=new URLSearchParams(location.search).has("sim");
+let FW_DONE=false;
+function isStarted(){return SIM||nowAR()>=at(D.event.date,D.event.start)}
 function nowAR(){const n=new Date();return new Date(n.getTime()+n.getTimezoneOffset()*60000-3*3600000)}
 function at(date,hm){const [y,m,d]=date.split("-").map(Number);const [h,mi]=hm.split(":").map(Number);return new Date(y,m-1,d,h,mi)}
 
@@ -208,18 +223,20 @@ function render(){
   document.querySelectorAll("[data-k]").forEach(el=>el.textContent=e[el.dataset.k]??"");
   const n=$("#notice"); n.classList.toggle("hide",!D.notice); n.textContent=D.notice||"";
   const it=D.items;
-  const started=nowAR()>=at(D.event.date,D.event.start), cd=$("#cd");
+  const started=isStarted(), cd=$("#cd"), card=$(".now");
+  card.classList.toggle("go",started);
   if(!started){
     $("#now-lbl").textContent="✦ Muy pronto";
     $("#now-title").textContent="¡Falta poco!";
-    $("#now-group").textContent="Comienza a las";$("#now-time").textContent=e.start+" hs";
-    $("#now-desc").textContent="Primero: "+it[0].title+" · "+it[0].group;
+    $("#now-meta").textContent="Comienza a las "+e.start+" hs";
+    $("#now-desc").textContent="¡No faltes!";
     cd.classList.remove("hide");tick();
   }else{
     $("#now-lbl").textContent="✦ Bienvenidos";cd.classList.add("hide");
     $("#now-title").textContent="¡Ya comenzó!";
-    $("#now-group").textContent="Inicio";$("#now-time").textContent=e.start+" hs";
+    $("#now-meta").textContent="¡Que lo disfrutes! 🎄";
     $("#now-desc").textContent="Mirá el orden de las presentaciones en el Cronograma.";
+    if(!FW_DONE){FW_DONE=true;fireworks(15000)}
   }
   $("#tl").innerHTML=it.map((x,i)=>'<div class="it"><span class="dot"></span><div class="card">'+
       '<span class="time">'+String(i+1).padStart(2,"0")+'</span>'+
@@ -241,7 +258,7 @@ function hl(){const a=document.querySelectorAll("#tl .it");a.forEach((el,i)=>el.
 setInterval(()=>{const n=document.querySelectorAll("#tl .it").length;if(n){HI=(HI+1)%n;hl()}},3500);
 function tick(){
   if(!D) return; const cd=$("#cd"); if(cd.classList.contains("hide")) return;
-  let ms=at(D.event.date,D.event.start)-nowAR(); if(ms<0){render();return}
+  let ms=at(D.event.date,D.event.start)-nowAR(); if(ms<0||SIM){render();return}
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
   const p=v=>String(v).padStart(2,"0");
   cd.innerHTML=(d?'<div><b>'+d+'</b><span>días</span></div>':'')+'<div><b>'+p(h)+'</b><span>hs</span></div><div><b>'+p(m)+'</b><span>min</span></div><div><b>'+p(s)+'</b><span>seg</span></div>';
@@ -261,6 +278,29 @@ async function load(){
 addEventListener("hashchange",route);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 route();load();setInterval(load,20000);setInterval(()=>{tick();},1000);setInterval(()=>{D&&render()},30000);
+
+// Fuegos artificiales
+let FW_RUN=false;
+function fireworks(ms){
+  if(FW_RUN)return;FW_RUN=true;
+  const c=$("#fw"),x=c.getContext("2d");c.style.opacity=1;
+  const W=c.width=innerWidth,H=c.height=innerHeight;const P=[],R=[];const end=Date.now()+ms;
+  const cols=["#f2c86b","#ff5a5a","#3fbf8c","#ffffff","#ffd98a","#ff8fa3"];
+  function launch(){R.push({x:W*(.15+Math.random()*.7),y:H,vx:(Math.random()-.5)*1.5,vy:-(H*.012+Math.random()*H*.006),c:cols[Math.floor(Math.random()*cols.length)]})}
+  function boom(r){const n=60+Math.floor(Math.random()*40);for(let i=0;i<n;i++){const a=Math.PI*2*i/n,s=1.5+Math.random()*3.5;P.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:Math.random()<.2?"#fff":r.c})}}
+  let last=0;
+  (function f(t){
+    const live=Date.now()<end;
+    if(live&&t-last>420){launch();if(Math.random()<.4)launch();last=t}
+    x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.22)";x.fillRect(0,0,W,H);
+    x.globalCompositeOperation="lighter";
+    for(let i=R.length-1;i>=0;i--){const r=R[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.12;x.fillStyle=r.c;x.beginPath();x.arc(r.x,r.y,2.2,0,6.3);x.fill();if(r.vy>=-1){boom(r);R.splice(i,1)}}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.vy*=.985;p.l-=.012;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.8,0,6.3);x.fill()}
+    x.globalAlpha=1;
+    if(live||P.length||R.length)requestAnimationFrame(f);else{c.style.opacity=0;setTimeout(()=>{x.clearRect(0,0,W,H);FW_RUN=false},1600)}
+  })(0);
+}
+document.addEventListener("click",ev=>{if(ev.target.closest(".now.go"))fireworks(6000)});
 
 // Nieve
 (function(){const c=$("#snow"),x=c.getContext("2d");let W,H,f=[];
