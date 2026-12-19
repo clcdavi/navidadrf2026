@@ -23,52 +23,112 @@
   "notice": "",
   "items": [
     {
-      "id": "apertura",
-      "title": "Apertura",
-      "group": "Pastor",
-      "desc": "Bienvenida y oración de apertura."
+      "id": "worship1",
+      "title": "2 canciones navideñas",
+      "group": "RF Worship",
+      "desc": "“Que se alegren corazones” · “Noche de Paz”",
+      "story": {
+        "emoji": "🎶",
+        "title": "¡RF WORSHIP!",
+        "body": [
+          "¡Bienvenidos a esta noche tan especial! ✨",
+          "Abrimos nuestra Navidad como mejor sabemos hacerlo: adorando a Dios con todo el corazón. 🙌",
+          "Con “Que se alegren corazones” queremos invitarte a celebrar con gozo, porque el motivo de esta fiesta es el más grande de todos: Jesús vino al mundo. 🎉",
+          "Y con “Noche de Paz” nos detenemos un momento para recordar aquella noche santa en Belén, cuando el cielo tocó la tierra y la esperanza nació en un pesebre. 🌟",
+          "Te invitamos a cantar con nosotros, a abrir tu corazón y a disfrutar de la presencia de Dios en familia. ❤️",
+          "¡Que esta noche sea un tiempo de adoración, alegría y paz para cada uno de ustedes! 🎄"
+        ]
+      }
     },
     {
       "id": "kids",
       "title": "Canción especial",
       "group": "Roca Fuerte Kids",
-      "desc": "Los más chicos abren la noche con una canción especial."
+      "desc": "“Gozo en el mundo”",
+      "story": {
+        "emoji": "❤️",
+        "title": "¡ROCA FUERTE KIDS!",
+        "body": [
+          "¡Qué hermoso año compartimos juntos! 🥰",
+          "Desde marzo hasta noviembre, cada sábado, nuestros niños se encontraron con mucha alegría junto a las maestras Romina, Daiana y Nahir para vivir momentos especiales, llenos de canciones, juegos, competencias, risas y, sobre todo, enseñanzas de la Palabra de Dios. 📖✨",
+          "Cada encuentro fue una oportunidad para aprender, crecer en la fe, compartir y fortalecer esos pequeños corazones en el amor de Jesús. ❤️",
+          "Hoy llegamos al cierre de este hermoso año y queremos celebrarlo junto a toda nuestra familia de Roca Fuerte. Nuestros pequeños prepararon una canción muy especial, con muchísimo amor, para compartir con todos ustedes. 🎶",
+          "¡Gracias a cada familia por acompañarnos, confiar y ser parte de este camino!",
+          "¡Que Dios siga bendiciendo la vida de cada niño! Porque ellos son una hermosa bendición y una alegría para nuestra casa. ❤️",
+          "¡Esto es Roca Fuerte Kids! ¡Una familia que crece en Jesús! 🙌"
+        ]
+      }
     },
     {
       "id": "teatro",
-      "title": "Obra de teatro",
+      "title": "Obra “El mejor regalo”",
       "group": "RF Varones y Mujeres",
-      "desc": "Obra de teatro navideña."
-    },
-    {
-      "id": "worship1",
-      "title": "2 canciones navideñas",
-      "group": "RF Worship",
-      "desc": "Alabanza navideña."
+      "desc": "Obra de teatro",
+      "story": {
+        "emoji": "🎁",
+        "title": "¡EL MEJOR REGALO!",
+        "body": [
+          "Llegó uno de los momentos más esperados de la noche. 🎭",
+          "Nuestros varones y mujeres de Roca Fuerte prepararon con mucho esfuerzo, ensayos y cariño esta obra para todos ustedes. 💪❤️",
+          "En medio de luces, compras, regalos y apuros, muchas veces olvidamos lo que realmente importa. Esta historia nos invita a frenar un momento y preguntarnos: ¿cuál es el verdadero regalo de la Navidad? 🎄",
+          "Porque de tal manera amó Dios al mundo, que dio a su Hijo… y ese sigue siendo el mejor regalo que podemos recibir. 📖✨",
+          "¡Gracias a cada uno de los que se animaron a subir al escenario y a todos los que ayudaron detrás de escena!",
+          "¡Disfrutemos juntos de “El mejor regalo”! 🙌"
+        ]
+      }
     },
     {
       "id": "jrf",
-      "title": "Obra \"Jesús, la verdadera Navidad\"",
+      "title": "Obra “Jesús, la verdadera Navidad”",
       "group": "J.R.F",
-      "desc": "Presentación teatral sobre el verdadero sentido de la Navidad."
+      "desc": "Obra de teatro",
+      "story": {
+        "emoji": "⭐",
+        "title": "¡J.R.F!",
+        "body": [
+          "¡Es el turno de nuestros jóvenes! 🔥",
+          "Con creatividad, energía y un corazón dispuesto, los chicos de J.R.F prepararon esta obra para recordarnos algo que nunca pasa de moda: Jesús es la verdadera Navidad. ✨",
+          "Más allá del árbol, las luces y la comida, la Navidad tiene nombre y apellido: Jesús, el Salvador que vino a darnos vida y esperanza. ❤️",
+          "Cada ensayo, cada risa y cada esfuerzo fueron pensados para que esta noche el mensaje llegue fuerte y claro a cada corazón. 🎭",
+          "¡Gracias, jóvenes, por usar sus talentos para Dios y por ser parte de esta familia!",
+          "¡Esto es J.R.F! ¡Una generación que vive para Jesús! 🙌"
+        ]
+      }
     },
     {
       "id": "worship2",
       "title": "Canción navideña",
       "group": "RF Worship",
-      "desc": "Alabanza navideña."
+      "desc": "“María sabes qué”",
+      "story": {
+        "emoji": "🕊️",
+        "title": "¡RF WORSHIP!",
+        "body": [
+          "Volvemos a adorar juntos. 🎶",
+          "“María sabes qué” nos invita a imaginar el corazón de María al sostener en sus brazos a aquel bebé… sin saber del todo que en sus manos estaba el Rey de reyes, el que daría vista a los ciegos, calmaría la tormenta y traería salvación al mundo. ✨",
+          "Es una canción que nos llena de asombro y nos recuerda la grandeza de Dios hecha pequeña por amor a nosotros. ❤️",
+          "Te invitamos a escucharla con el corazón abierto y a dejar que Dios te hable en este momento. 🙏",
+          "¡Que el asombro de la primera Navidad se renueve hoy en tu vida! 🌟"
+        ]
+      }
     },
     {
       "id": "pesebre",
-      "title": "Canción navideña",
+      "title": "Pesebre viviente y canción navideña",
       "group": "Pesebre Viviente",
-      "desc": "Canción navideña con el pesebre viviente."
-    },
-    {
-      "id": "final",
-      "title": "Cierre",
-      "group": "Pastor",
-      "desc": "Palabras finales y bendición."
+      "desc": "“Al mundo paz” · “Hay libertad”",
+      "story": {
+        "emoji": "🌟",
+        "title": "¡PESEBRE VIVIENTE!",
+        "body": [
+          "Llegamos al cierre de esta hermosa noche con el corazón de la Navidad: el pesebre. 🐑✨",
+          "Hace más de dos mil años, en un humilde establo de Belén, nació Jesús. Sin lujos ni palacios, Dios eligió venir al mundo de la manera más sencilla, para estar cerca de cada uno de nosotros. ❤️",
+          "Hoy queremos revivir juntos esa escena: María, José, los pastores y el niño Jesús, la esperanza del mundo. 🌟",
+          "Y lo celebramos cantando “Al mundo paz” y “Hay libertad”, porque con Jesús llegó la verdadera paz y la libertad para todo aquel que cree. 🎶🙌",
+          "¡Gracias a cada uno por compartir esta noche con nosotros!",
+          "¡Feliz Navidad, familia Roca Fuerte! 🎄❤️"
+        ]
+      }
     }
   ]
 }

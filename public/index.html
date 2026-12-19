@@ -126,6 +126,21 @@ nav.tabs a svg{width:20px;height:20px}
 nav.tabs a.on{background:rgba(242,200,107,.16);color:var(--gold)}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin:22px 0 6px;opacity:.7}
 section{animation:fade .35s ease}
+.ic{display:flex;align-items:center;gap:12px}
+.icb{flex:1;min-width:0}
+.more{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:52px;height:52px;border-radius:16px;
+  border:1px solid rgba(242,200,107,.5);background:rgba(242,200,107,.1);color:var(--gold);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.04em}
+.more b{font-size:22px;line-height:.8}
+.it.hl .more{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d05;border-color:transparent}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--gold);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:14px}
+.demo{font-size:46px;text-align:center;margin:4px 0 8px;filter:drop-shadow(0 0 16px rgba(242,200,107,.35))}
+#dt .kicker{text-align:center}
+.chip{display:table;margin:10px auto 18px;padding:8px 14px;border-radius:999px;border:1px solid rgba(242,200,107,.45);background:rgba(242,200,107,.08);color:var(--gold);font-size:14px;font-weight:600;text-align:center}
+.dbody{border-color:rgba(242,200,107,.35);background:linear-gradient(160deg,rgba(242,200,107,.08),rgba(255,255,255,.03) 50%,rgba(210,58,58,.06));padding:20px}
+.dbody p{font-size:16px;line-height:1.65;color:var(--txt);margin:0 0 14px}
+.dbody p:first-child{font-family:"Playfair Display",serif;font-size:20px;color:#fff3d1}
+.dbody p:last-child{margin:0;color:var(--gold);font-weight:700}
+.dnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -164,8 +179,13 @@ section{animation:fade .35s ease}
   <div class="kicker" data-k="title"></div>
   <h1 class="serif page">Cronograma</h1>
   <div class="sub" data-k="dateLabel"></div>
-  <div class="hint">🕒 Inicio <b class="mono" data-k="start" style="color:var(--gold)"></b> hs · El orden puede tener cambios</div>
+  <div class="hint">🕒 Inicio <b class="mono" data-k="start" style="color:var(--gold)"></b> hs</div>
   <div class="tl" id="tl"></div>
+</section>
+
+<section id="v-detalle" class="hide">
+  <a class="back" href="#cronograma">‹ Volver al cronograma</a>
+  <div id="dt"></div>
 </section>
 
 <section id="v-info" class="hide info">
@@ -238,10 +258,12 @@ function render(){
     $("#now-desc").textContent="Mirá el orden de las presentaciones en el Cronograma.";
     if(!FW_DONE){FW_DONE=true;fireworks(15000)}
   }
-  $("#tl").innerHTML=it.map((x,i)=>'<div class="it"><span class="dot"></span><div class="card">'+
+  $("#tl").innerHTML=it.map((x,i)=>'<div class="it"><span class="dot"></span><div class="card ic"><div class="icb">'+
       '<span class="time">'+String(i+1).padStart(2,"0")+'</span>'+
       '<h3>'+esc(x.title)+'</h3><div class="g">'+esc(x.group)+'</div>'+
-      (x.desc?'<p class="desc">'+esc(x.desc)+'</p>':'')+'</div></div>').join("");
+      (x.desc?'<p class="desc">'+esc(x.desc)+'</p>':'')+'</div>'+
+      (x.story?'<a class="more" href="#p/'+esc(x.id)+'" aria-label="Ver más sobre '+esc(x.group)+'"><span>Ver</span><b>›</b></a>':'')+'</div></div>').join("");
+  if(location.hash.indexOf("#p/")===0) detail();
   hl();
   // Info
   $("#recs").innerHTML=(e.recommendations||[]).map(r=>'<li>'+esc(r)+'</li>').join("");
@@ -264,9 +286,24 @@ function tick(){
   cd.innerHTML=(d?'<div><b>'+d+'</b><span>días</span></div>':'')+'<div><b>'+p(h)+'</b><span>hs</span></div><div><b>'+p(m)+'</b><span>min</span></div><div><b>'+p(s)+'</b><span>seg</span></div>';
 }
 
+function detail(){
+  if(!D) return; const id=decodeURIComponent(location.hash.slice(3));
+  const i=D.items.findIndex(x=>x.id===id), x=D.items[i];
+  if(!x||!x.story){location.hash="#cronograma";return}
+  const st=x.story;
+  $("#dt").innerHTML='<div class="demo">'+esc(st.emoji||"✨")+'</div>'+
+    '<div class="kicker">'+String(i+1).padStart(2,"0")+' · '+esc(x.group)+'</div>'+
+    '<h1 class="serif page">'+esc(st.title||x.group)+'</h1>'+
+    (x.desc?'<div class="chip">🎵 '+esc(x.desc)+'</div>':'')+
+    '<div class="card dbody">'+(st.body||[]).map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
+    '<div class="dnav">'+(D.items[i-1]&&D.items[i-1].story?'<a class="btn" href="#p/'+esc(D.items[i-1].id)+'">‹ Anterior</a>':'<span></span>')+
+    (D.items[i+1]&&D.items[i+1].story?'<a class="btn" href="#p/'+esc(D.items[i+1].id)+'">Siguiente ›</a>':'<span></span>')+'</div>';
+}
 function route(){
-  const t=(location.hash.slice(1)||"inicio");
-  ["inicio","cronograma","info"].forEach(v=>$("#v-"+v).classList.toggle("hide",v!==t));
+  let t=(location.hash.slice(1)||"inicio");
+  const isD=t.indexOf("p/")===0;
+  ["inicio","cronograma","info","detalle"].forEach(v=>$("#v-"+v).classList.toggle("hide",isD?v!=="detalle":v!==t));
+  if(isD){detail();t="cronograma"}
   document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===t));
   window.scrollTo(0,0);
   if(t==="cronograma") setTimeout(()=>{const c=$("#cur");c&&c.scrollIntoView({block:"center",behavior:"smooth"})},150);
