@@ -61,7 +61,7 @@ body{
 .desc{color:var(--mut);font-size:14px;line-height:1.5;margin-top:10px}
 .next{margin-top:12px;display:block;color:inherit;text-decoration:none}
 .next .t{font-weight:600;font-size:16px;margin-top:6px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--card-b);
   background:var(--card);color:var(--txt);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;font-family:inherit}
 .btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d05;border:none}
@@ -84,6 +84,10 @@ h1.page{font-size:32px;margin:6px 0 4px}
 .it h3{font-size:17px;margin-top:6px;font-weight:700}
 .it.onair h3{font-family:"Playfair Display",serif;font-size:21px}
 .it .g{color:var(--mut);font-size:13px;margin-top:3px}
+.it .card,.it .dot,.it h3{transition:all .6s ease}
+.it.hl .card{border-color:rgba(242,200,107,.75);background:linear-gradient(160deg,rgba(242,200,107,.18),rgba(255,255,255,.04));box-shadow:0 0 0 1px rgba(242,200,107,.25),0 10px 32px -8px rgba(242,200,107,.5);transform:scale(1.03)}
+.it.hl .dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.it.hl h3{color:#fff3d1;font-family:"Playfair Display",serif;font-size:20px}
 .tag{font-size:10px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid var(--card-b);color:var(--mut)}
 .tag.p{color:var(--gold);border-color:rgba(242,200,107,.45);background:rgba(242,200,107,.08)}
 .info .card{margin-bottom:12px}
@@ -132,17 +136,12 @@ section{animation:fade .35s ease}
   <div class="card now">
     <div class="row">
       <span class="lbl" id="now-lbl">✦ Ahora en escenario</span>
-      <span class="live" id="now-live">En vivo</span>
     </div>
     <h2 class="serif" id="now-title"></h2>
     <div class="meta"><span id="now-group"></span> · <span class="mono" id="now-time"></span></div>
     <p class="desc" id="now-desc"></p>
     <div class="countdown hide" id="cd"></div>
   </div>
-  <a class="card next" href="#cronograma" id="next-card">
-    <div class="row"><span class="lbl">A continuación · <span class="mono" id="next-time"></span></span><span style="color:var(--gold)">→</span></div>
-    <div class="t" id="next-title"></div>
-  </a>
   <div class="grid2">
     <a class="btn" href="#cronograma">🕒 Cronograma</a>
     <a class="btn" href="#info">ℹ️ Info</a>
@@ -208,37 +207,25 @@ function render(){
   const e=D.event;
   document.querySelectorAll("[data-k]").forEach(el=>el.textContent=e[el.dataset.k]??"");
   const n=$("#notice"); n.classList.toggle("hide",!D.notice); n.textContent=D.notice||"";
-  const it=D.items, cur=state();
-  // Inicio
-  const live=$("#now-live"), cd=$("#cd");
-  if(cur<0){
-    $("#now-lbl").textContent="✦ Muy pronto";live.classList.add("hide");
+  const it=D.items;
+  const started=nowAR()>=at(D.event.date,D.event.start), cd=$("#cd");
+  if(!started){
+    $("#now-lbl").textContent="✦ Muy pronto";
     $("#now-title").textContent="¡Falta poco!";
     $("#now-group").textContent="Comienza a las";$("#now-time").textContent=e.start+" hs";
     $("#now-desc").textContent="Primero: "+it[0].title+" · "+it[0].group;
     cd.classList.remove("hide");tick();
-  }else if(cur>=it.length){
-    $("#now-lbl").textContent="✦ Evento finalizado";live.classList.add("hide");cd.classList.add("hide");
-    $("#now-title").textContent="¡Gracias por acompañarnos!";
-    $("#now-group").textContent="Feliz Navidad";$("#now-time").textContent="🎄";
-    $("#now-desc").textContent="Que el amor de Jesús llene tu hogar esta Navidad.";
   }else{
-    const c=it[cur];
-    $("#now-lbl").textContent="✦ Ahora en escenario";live.classList.remove("hide");cd.classList.add("hide");
-    $("#now-title").textContent=c.title;$("#now-group").textContent=c.group;$("#now-time").textContent=String(cur+1).padStart(2,"0")+" de "+String(it.length).padStart(2,"0");
-    $("#now-desc").textContent=c.desc||"";
+    $("#now-lbl").textContent="✦ Bienvenidos";cd.classList.add("hide");
+    $("#now-title").textContent="¡Ya comenzó!";
+    $("#now-group").textContent="Inicio";$("#now-time").textContent=e.start+" hs";
+    $("#now-desc").textContent="Mirá el orden de las presentaciones en el Cronograma.";
   }
-  const nx=it[cur+1];
-  $("#next-card").classList.toggle("hide",!nx||cur<0);
-  if(nx){$("#next-time").textContent="#"+String(cur+2).padStart(2,"0");$("#next-title").textContent=nx.group+" · "+nx.title}
-  // Cronograma
-  $("#tl").innerHTML=it.map((x,i)=>{
-    const s=i<cur?"done":i===cur?"onair":i===cur+1?"next":"";
-    const tag=i<cur?'<span class="tag">Finalizado</span>':i===cur?'<span class="live">En vivo</span>':'<span class="tag p">Próximo</span>';
-    return '<div class="it '+s+'"'+(i===cur?' id="cur"':'')+'><span class="dot"></span><div class="card">'+
-      '<div class="row"><span class="time">'+String(i+1).padStart(2,"0")+'</span>'+tag+'</div>'+
+  $("#tl").innerHTML=it.map((x,i)=>'<div class="it"><span class="dot"></span><div class="card">'+
+      '<span class="time">'+String(i+1).padStart(2,"0")+'</span>'+
       '<h3>'+esc(x.title)+'</h3><div class="g">'+esc(x.group)+'</div>'+
-      (i===cur&&x.desc?'<p class="desc">'+esc(x.desc)+'</p>':'')+'</div></div>'}).join("");
+      (x.desc?'<p class="desc">'+esc(x.desc)+'</p>':'')+'</div></div>').join("");
+  hl();
   // Info
   $("#recs").innerHTML=(e.recommendations||[]).map(r=>'<li>'+esc(r)+'</li>').join("");
   const m=$("#maps"); m.classList.toggle("hide",!e.mapsUrl); if(e.mapsUrl) m.href=e.mapsUrl;
@@ -249,6 +236,9 @@ function render(){
   $("#soc").innerHTML=so.map(s=>'<a class="btn" target="_blank" rel="noopener" href="'+esc(e[s[0]])+'"><span style="font-size:18px">'+s[1]+'</span>'+s[2]+'</a>').join("");
 }
 
+let HI=0;
+function hl(){const a=document.querySelectorAll("#tl .it");a.forEach((el,i)=>el.classList.toggle("hl",i===HI))}
+setInterval(()=>{const n=document.querySelectorAll("#tl .it").length;if(n){HI=(HI+1)%n;hl()}},3500);
 function tick(){
   if(!D) return; const cd=$("#cd"); if(cd.classList.contains("hide")) return;
   let ms=at(D.event.date,D.event.start)-nowAR(); if(ms<0){render();return}

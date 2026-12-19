@@ -23,6 +23,6 @@ La app consulta `/api/data` cada 20 s, así que los cambios en KV se ven en ~1 m
 
 ## Control en vivo (`data.json`)
 
-- `currentId`: id del número en escenario. `null` = automático (antes de `event.start` muestra cuenta regresiva; después, el primer número). `"__end__"` = evento finalizado.
+- Cronograma: tarjetas en orden, con énfasis rotativo cada 3,5 s (sin estados "en vivo").
 - `notice`: aviso destacado en Inicio (vacío = oculto).
 - `items`: orden del cronograma (sin horarios).
