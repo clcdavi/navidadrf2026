@@ -101,6 +101,11 @@ h1.page{font-size:32px;margin:6px 0 4px}
 .tag{font-size:10px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid var(--card-b);color:var(--mut)}
 .tag.p{color:var(--gold);border-color:rgba(242,200,107,.45);background:rgba(242,200,107,.08)}
 .info .card{margin-bottom:12px}
+.buffet{text-align:center;padding:22px 18px;border-color:rgba(242,200,107,.7);background:linear-gradient(160deg,rgba(242,200,107,.2),rgba(210,58,58,.12) 60%,rgba(63,191,140,.08));box-shadow:0 10px 36px -10px rgba(242,200,107,.5);animation:glow 2.6s ease-in-out infinite}
+.buffet .bem{font-size:34px;margin-bottom:6px}
+.buffet h4{font-size:26px;margin-bottom:8px;background:linear-gradient(180deg,#fff,#f2c86b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.buffet p{color:var(--txt);font-size:15px;line-height:1.55}
+.buffet .bcta{color:var(--gold);font-weight:700;margin-top:8px;font-size:16px}
 .ih{display:flex;gap:12px;align-items:flex-start}
 .ico{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(242,200,107,.12);color:var(--gold);font-size:18px}
 .ico.r{background:rgba(210,58,58,.15)}
@@ -192,12 +197,24 @@ section{animation:fade .35s ease}
   <div class="kicker" data-k="title"></div>
   <h1 class="serif page">Información</h1>
   <div class="sub" style="margin-bottom:16px">Todo lo que necesitás para disfrutar la noche en familia.</div>
+  <div class="card buffet"><div class="bem">🍰☕🥪</div>
+    <h4 class="serif">¡Buffet navideño!</h4>
+    <p>Al finalizar tendremos un <b>buffet económico</b> con cosas ricas para compartir en familia.</p>
+    <p class="bcta">¡No te olvides de pasar por ahí! 🎄</p>
+  </div>
+  <div class="card"><div class="ih"><div class="ico">⛪</div><div>
+    <h4>Nuestras reuniones</h4>
+    <p>Te esperamos en nuestras reuniones generales:</p>
+    <ul class="ck"><li><b>Domingos</b> · 10:00 hs</li><li><b>Miércoles</b> · 20:00 hs</li></ul>
+  </div></div></div>
   <div class="card"><div class="ih"><div class="ico">📍</div><div style="flex:1">
     <h4>Ubicación</h4><p data-k="venue"></p><p data-k="address"></p>
     <a class="btn gold hide" id="maps" target="_blank" rel="noopener" style="margin-top:12px;display:inline-flex;padding:10px 16px">🧭 Cómo llegar</a>
   </div></div></div>
-  <div class="card"><div class="ih"><div class="ico r">🕖</div><div>
-    <h4>Horario</h4><p data-k="dateLabel"></p><p>Inicio: <b class="mono" data-k="start"></b> hs</p>
+  <div class="card"><div class="ih"><div class="ico r">🎁</div><div>
+    <h4>Recolección solidaria</h4>
+    <p>Estaremos recolectando <b>pan dulce</b>, <b>alimentos</b> para repartir y <b>donaciones</b>.</p>
+    <p>¡Tu aporte puede llevar alegría a otra familia esta Navidad! ❤️</p>
   </div></div></div>
   <div class="card"><div class="ih"><div class="ico">✨</div><div>
     <h4>Recomendaciones</h4><ul class="ck" id="recs"></ul>
