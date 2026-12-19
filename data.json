@@ -1,0 +1,74 @@
+{
+  "event": {
+    "title": "Navidad Roca Fuerte 2026",
+    "tagline": "Una noche especial de música, teatro y esperanza para celebrar juntos en familia.",
+    "date": "2026-12-20",
+    "dateLabel": "Domingo 20 de diciembre, 2026",
+    "start": "19:30",
+    "venue": "Iglesia Roca Fuerte",
+    "address": "Dirección a confirmar",
+    "mapsUrl": "",
+    "phone": "",
+    "email": "",
+    "instagram": "",
+    "youtube": "",
+    "facebook": "",
+    "recommendations": [
+      "Llegá unos minutos antes para ubicarte cómodo con tu familia.",
+      "Mantené el celular en silencio durante las presentaciones.",
+      "Al finalizar, quedate para fotos navideñas."
+    ]
+  },
+  "currentId": null,
+  "notice": "",
+  "items": [
+    {
+      "id": "apertura",
+      "title": "Apertura",
+      "group": "Pastor",
+      "desc": "Bienvenida y oración de apertura."
+    },
+    {
+      "id": "kids",
+      "title": "Canción especial",
+      "group": "Roca Fuerte Kids",
+      "desc": "Los más chicos abren la noche con una canción especial."
+    },
+    {
+      "id": "teatro",
+      "title": "Obra de teatro",
+      "group": "RF Varones y Mujeres",
+      "desc": "Obra de teatro navideña."
+    },
+    {
+      "id": "worship1",
+      "title": "2 canciones navideñas",
+      "group": "RF Worship",
+      "desc": "Alabanza navideña."
+    },
+    {
+      "id": "jrf",
+      "title": "Obra \"Jesús, la verdadera Navidad\"",
+      "group": "J.R.F",
+      "desc": "Presentación teatral sobre el verdadero sentido de la Navidad."
+    },
+    {
+      "id": "worship2",
+      "title": "Canción navideña",
+      "group": "RF Worship",
+      "desc": "Alabanza navideña."
+    },
+    {
+      "id": "pesebre",
+      "title": "Canción navideña",
+      "group": "Pesebre Viviente",
+      "desc": "Canción navideña con el pesebre viviente."
+    },
+    {
+      "id": "final",
+      "title": "Cierre",
+      "group": "Pastor",
+      "desc": "Palabras finales y bendición."
+    }
+  ]
+}
