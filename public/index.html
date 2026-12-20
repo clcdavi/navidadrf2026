@@ -101,6 +101,13 @@ h1.page{font-size:32px;margin:6px 0 4px}
 .tag{font-size:10px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid var(--card-b);color:var(--mut)}
 .tag.p{color:var(--gold);border-color:rgba(242,200,107,.45);background:rgba(242,200,107,.08)}
 .info .card{margin-bottom:12px}
+.wa{text-align:center;border-color:rgba(37,211,102,.55);background:linear-gradient(160deg,rgba(37,211,102,.14),rgba(255,255,255,.03))}
+.wah{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+.wah h4{font-size:18px;color:#7ee2a3}
+.waico{font-size:22px}
+.wa p{color:var(--txt);font-size:15px;line-height:1.5}
+.wa img{display:block;width:220px;height:220px;margin:14px auto 8px;border-radius:16px;background:#fff;padding:8px}
+.wa .wanote{color:var(--mut);font-size:13px}
 .recs{border-color:rgba(242,200,107,.45)}
 .recs .early{color:var(--txt);font-weight:600;font-size:15px;line-height:1.5;margin:2px 0 4px}
 #lock{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:rgba(4,10,14,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .25s ease}
@@ -232,6 +239,12 @@ section{animation:fade .35s ease}
     <p>Estaremos recolectando <b>pan dulce</b>, <b>alimentos</b> para repartir y <b>donaciones</b>.</p>
     <p>¡Tu aporte puede llevar alegría a otra familia esta Navidad! ❤️</p>
   </div></div></div>
+  <div class="card wa">
+    <div class="wah"><span class="waico">💬</span><h4>Canal de WhatsApp</h4></div>
+    <p>¡Unite a nuestro canal de WhatsApp para que no te pierdas toda nuestra info!</p>
+    <img src="/whatsapp-qr.png" alt="Código QR del canal de WhatsApp de Centro Cristiano Roca Fuerte" width="220" height="220">
+    <p class="wanote">Escaneá el código con la cámara de tu celular.</p>
+  </div>
   <div class="card hide" id="contact"><div class="ih"><div class="ico">💬</div><div>
     <h4>Contacto</h4><p id="c-phone"></p><p id="c-email"></p>
   </div></div></div>
